@@ -1,2 +1,2 @@
 #!/bin/sh
-docker pull ubuntu:noble
+docker pull ubuntu:resolute
