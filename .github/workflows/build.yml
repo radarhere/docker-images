@@ -203,8 +203,6 @@ jobs:
     name: Push ubuntu-26.04-resolute-amd64-valgrind
     needs: test-valgrind
     runs-on: ubuntu-latest
-    if: "github.event_name == 'push'
-        && github.ref == 'refs/heads/main'"
     steps:
       - uses: actions/checkout@v7.0.1
         with:
