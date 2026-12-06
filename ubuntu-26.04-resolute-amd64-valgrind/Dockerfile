@@ -6,7 +6,6 @@ RUN apt-get -qq update \
     g++ \
     ghostscript \
     git \
-    libfreetype6-dev \
     libfribidi-dev \
     libharfbuzz-dev \
     libimagequant-dev \
