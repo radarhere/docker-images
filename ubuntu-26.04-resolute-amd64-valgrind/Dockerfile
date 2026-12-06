@@ -44,6 +44,13 @@ RUN virtualenv -p /usr/bin/python3.14 --system-site-packages /vpy3 \
     && /vpy3/bin/pip install olefile pytest pytest-cov pytest-split pytest-timeout pytest-valgrind \
     && chown -R pillow:pillow /vpy3
 
+RUN wget -O freetype-2.14.2.tar.gz https://download.savannah.gnu.org/releases/freetype/freetype-2.14.2.tar.gz
+RUN tar -xvf freetype-2.14.2.tar.gz
+RUN cd freetype-2.14.2 \
+        && ./configure \
+        && make -j4 \
+        && make install
+
 COPY depends /depends
 RUN cd /depends \
     && ./install_libavif.sh \
