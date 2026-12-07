@@ -14,7 +14,6 @@ RUN apt-get -qq update \
     sudo \
     virtualenv \
     wget \
-    xvfb \
     zlib1g-dev \
     valgrind \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -36,7 +35,8 @@ RUN tar -xvf freetype-2.14.3.tar.gz
 RUN cd freetype-2.14.3 \
         && ./configure \
         && make -j4 \
-        && make install
+        && make install \
+        && ldconfig
 
 COPY python.supp .test_durations /depends/
 
