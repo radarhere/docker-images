@@ -4,27 +4,14 @@ RUN apt-get -qq update \
     && DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install \
     cmake \
     g++ \
-    ghostscript \
     git \
-    libfribidi-dev \
-    libharfbuzz-dev \
-    libimagequant-dev \
     libjpeg-turbo8-dev \
-    liblcms2-dev \
-    libopenjp2-7-dev \
     libssl-dev \
-    libtiff5-dev \
-    libwebp-dev \
-    meson \
-    nasm \
+    make \
     python3.14 \
     python3-dev \
-    python3-numpy \
     python3-setuptools \
-    python3-tk \
     sudo \
-    tcl8.6-dev \
-    tk8.6-dev \
     virtualenv \
     wget \
     xvfb \
@@ -44,17 +31,12 @@ RUN virtualenv -p /usr/bin/python3.14 --system-site-packages /vpy3 \
     && /vpy3/bin/pip install olefile pytest pytest-cov pytest-split pytest-timeout pytest-valgrind \
     && chown -R pillow:pillow /vpy3
 
-RUN wget -O freetype-2.14.2.tar.gz https://download.savannah.gnu.org/releases/freetype/freetype-2.14.2.tar.gz
-RUN tar -xvf freetype-2.14.2.tar.gz
-RUN cd freetype-2.14.2 \
+RUN wget -O freetype-2.14.3.tar.gz https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.gz
+RUN tar -xvf freetype-2.14.3.tar.gz
+RUN cd freetype-2.14.3 \
         && ./configure \
         && make -j4 \
         && make install
-
-COPY depends /depends
-RUN cd /depends \
-    && ./install_libavif.sh \
-    && ./install_raqm.sh
 
 COPY python.supp .test_durations /depends/
 
